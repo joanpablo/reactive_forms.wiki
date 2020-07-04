@@ -1,6 +1,6 @@
 **Reactive Forms** is not limited just to common widgets in *Forms* like text, dropdowns, sliders switch fields and etc, you can easily create **custom widgets** that **two-way** binds to **FormControls** and create your own set of *Reactive Widgets*.
 
-In the next section we are going to build a Reactive Widget called Counter.
+In the next section we are going to build a Reactive Widget called *Counter*.
 
 OK, first lets see in how many subcomponents is compused our **Counter** widget. We can identify three widgets:
 - Decrement Button
@@ -61,6 +61,8 @@ So far we have created a widget that can display a value but can't increment or 
 Lets add two callbacks functions to our *Counter* so it can notify to outside world when the user clicks buttons:
 
 ```dart
+import 'package:flutter/material.dart';
+
 class Counter extends StatelessWidget {
   /// The value of the Counter
   final int value;
@@ -75,11 +77,14 @@ class Counter extends StatelessWidget {
   /// The [value] of the counter is required and must not by null.
   const Counter({
       @required this.value,
+      this.onIncrementPressed,
+      this.onDecrementPressed,
     })  : assert(value != null);
 
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         IconButton(
           icon: Icon(Icons.chevron_left),
@@ -109,11 +114,11 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // We don't recommend under any circumstances the use of ReactiveForms in this way. 
+  // We don't recommend the use of ReactiveForms in this way. 
   // We highly recommend using the Provider plugin 
   // or any other state management library.
   //
-  // We have declared the FormGroup within a Statefull Widget only for
+  // We have declared the FormGroup within a Stateful Widget only for
   // demonstration purposes and to simplify the explanation in this documentation.
   final form = FormGroup({
     'counter': FormControl<int>(defaultValue: 0),
@@ -122,20 +127,27 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ReactiveForm( // a reactive form binded to form
-        formGroup: this.form,
-        child: Counter(value: 10), // not yet binded to FormControl
+      body: Center(
+        child: ReactiveForm( // a reactive form binded to form
+          formGroup: this.form,
+          child: Counter(value: 10), // not yet binded to FormControl
+        ),
       ),
     );
   }
 }
 ```
 
-> We **don't recommend** under any circumstances the use of **Reactive Forms** inside a **Statefull** Widget. It will works but its not a good practice for real production applications. We highly recommend using the [Provider](https://pub.dev/packages/provider) plugin or any other state management library for a better and clean solution.
+> We **don't recommend** the use of **Reactive Forms** inside a **Stateful** Widget. It will works but its not a good practice for real production applications. We highly recommend using the [Provider](https://pub.dev/packages/provider) plugin or any other state management library for a better and clean solution.
 
 Now lets turn out our *Counter* widget into a **ReactiveCounter** widget. We will declare the class **ReactiveCounter** and *extends* from **ReactiveFormField** and then suply to the parent class the *formControlName* and a builder function:
 
 ```dart
+import 'package:flutter/foundation.dart';
+import 'package:reactive_forms/reactive_forms.dart';
+// this is the packages of the example where the Counter widget resides
+import 'package:reactive_forms_example/custom_reactive_widget/counter.dart';
+
 class ReactiveCounter extends ReactiveFormField<int> {
   ReactiveCounter({
     @required String formControlName,
@@ -151,5 +163,63 @@ class ReactiveCounter extends ReactiveFormField<int> {
 
   @override
   ReactiveFormFieldState<int> createState() => ReactiveFormFieldState<int>();
+}
+```
+
+What happend? The steeps where the following:
+1. Extends from **ReactiveFormField**, this is a **Stateful** widget that mantains state and is binding with the **FormControl**.
+2. Supply a **builder** function in the parent constructor *super*. This function will return your *Stateless* widget, in this case the **Counter** widget. The **builder** function will be called every time the **FormControl** changes its *value*.
+3. Each time you want to update the value of the **FormControl** you call the function **didChange** of the **ReactiveFormField** passing the new value.
+
+So we are almost done, now lets consume our new **ReactiveCounter**, we will also add another widget that listen for changes in the **FormControl** just to visualize how it stay sincronized with our new **ReactiveCounter**:
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:reactive_forms/reactive_forms.dart';
+// this is the packages of the example where the ReactiveCounter widget resides
+import 'package:reactive_forms_example/custom_reactive_widget/reactive_counter.dart';
+
+class HomeScreen extends StatefulWidget {
+  @override
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  // We don't recommend the use of ReactiveForms in this way. 
+  // We highly recommend using the Provider plugin 
+  // or any other state management library.
+  //
+  // We have declared the FormGroup within a Stateful Widget only for
+  // demonstration purposes and to simplify the explanation in this documentation.
+  final form = FormGroup({
+    'counter': FormControl<int>(defaultValue: 0),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: ReactiveForm(
+          formGroup: this.form,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              // this is another widget that visualize the value of counter 
+              ReactiveValueListenableBuilder(
+                formControlName: 'counter',
+                builder: (context, counterValue, child) {
+                  return Text(counterValue.toString());
+                },
+              ),
+              // this is our new reactive widget ;)
+              ReactiveCounter(
+                formControlName: 'counter',
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 ```

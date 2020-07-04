@@ -2,6 +2,8 @@
 
 In the next section we are going to build a Reactive Widget called *Counter*.
 
+![Counter Custom Reactive Widget](https://github.com/joanpablo/reactive_forms/blob/master/docs/assets/counter.gif)
+
 OK, first lets see in how many subcomponents is compused our **Counter** widget. We can identify three widgets:
 - Decrement Button
 - Text Display
@@ -223,3 +225,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 ```
+
+The final Result:
+
+![Counter Final Result Custom Reactive Widget](https://github.com/joanpablo/reactive_forms/blob/master/docs/assets/counter_final.gif)

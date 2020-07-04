@@ -7,8 +7,149 @@ OK, first lets see in how many subcomponents is compused our **Counter** widget.
 - Text Display
 - Increment Button
 
-So, lets code our Counter:
+So, lets code our *Counter*:
 
 ```dart
+class Counter extends StatelessWidget {
+  /// The value of the Counter
+  final int value;
 
+  /// Creates a [Counter] instance.
+  /// The [value] of the counter is required and must not by null.
+  const Counter({
+      @required this.value,
+    })  : assert(value != null);
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        IconButton(
+          icon: Icon(Icons.chevron_left),
+          onPressed: () {}, // on pressed decrement value
+        ),
+        Text(this.value.toString()), // here we will show the value
+        IconButton(
+          icon: Icon(Icons.chevron_right),
+          onPressed: () {}, // on pressed increment value
+        ),
+      ],
+    );
+  }
+}
+```
+
+We have created a very simple **Stateless** widget composed by two [IconButton](https://api.flutter.dev/flutter/material/IconButton-class.html) one for increment and another for decrement the value and a [Text](https://api.flutter.dev/flutter/widgets/Text-class.html) to display the current value of the *Counter*.
+
+Lets see how we can consume this widget:
+
+```dart
+class HomeScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Counter(value: 10),  // the widget only displays the number 10, for now...
+      ),
+    );
+  }
+}
+```
+
+So far we have created a widget that can display a value but can't increment or decrement this value. Because the widget is **Stateless** and doesn't save any *value* it will notify the desire of the user to increment or decrement that value. Somebody else will change the value and rebuild the Counter with the new *value*. If it's sounds complex but you will see it's a very easy pattern:
+
+Lets add two callbacks functions to our *Counter* so it can notify to outside world when the user clicks buttons:
+
+```dart
+class Counter extends StatelessWidget {
+  /// The value of the Counter
+  final int value;
+
+  /// The callback to notify that the user has pressed decrement button
+  final VoidCallback onIncrementPressed;
+  
+  /// The callback to notify that the user has pressed increment button
+  final VoidCallback onDecrementPressed;
+
+  /// Creates a [Counter] instance.
+  /// The [value] of the counter is required and must not by null.
+  const Counter({
+      @required this.value,
+    })  : assert(value != null);
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        IconButton(
+          icon: Icon(Icons.chevron_left),
+          onPressed: this.onDecrementPressed, // call on decrement callback
+        ),
+        Text(this.value.toString()),
+        IconButton(
+          icon: Icon(Icons.chevron_right),
+          onPressed: onIncrementPressed, // call on increment callback
+        ),
+      ],
+    );
+  }
+}
+```
+
+Now we have a Widget that display a *value* and that notify through callbaks the desire of the user to change that *value*.
+
+
+
+Now lets consume again this widget but this time lets create a **FormGroup** and lets use a **ReactiveForm** and for that we are going to modify our **HomeScreen** widget previosly seen.
+
+```dart
+class HomeScreen extends StatefulWidget {
+  @override
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  // We don't recommend under any circumstances the use of ReactiveForms in this way. 
+  // We highly recommend using the Provider plugin 
+  // or any other state management library.
+  //
+  // We have declared the FormGroup within a Statefull Widget only for
+  // demonstration purposes and to simplify the explanation in this documentation.
+  final form = FormGroup({
+    'counter': FormControl<int>(defaultValue: 0),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: ReactiveForm( // a reactive form binded to form
+        formGroup: this.form,
+        child: Counter(value: 10), // not yet binded to FormControl
+      ),
+    );
+  }
+}
+```
+
+> We **don't recommend** under any circumstances the use of **Reactive Forms** inside a **Statefull** Widget. It will works but its not a good practice for real production applications. We highly recommend using the [Provider](https://pub.dev/packages/provider) plugin or any other state management library for a better and clean solution.
+
+Now lets turn out our *Counter* widget into a **ReactiveCounter** widget. We will declare the class **ReactiveCounter** and *extends* from **ReactiveFormField** and then suply to the parent class the *formControlName* and a builder function:
+
+```dart
+class ReactiveCounter extends ReactiveFormField<int> {
+  ReactiveCounter({
+    @required String formControlName,
+  }) : super(
+            formControlName: formControlName,
+            builder: (ReactiveFormFieldState<int> field) {
+              return Counter(
+                value: field.value,
+                onDecrementPressed: () => field.didChange(field.value - 1),
+                onIncrementPressed: () => field.didChange(field.value + 1),
+              );
+            });
+
+  @override
+  ReactiveFormFieldState<int> createState() => ReactiveFormFieldState<int>();
+}
 ```

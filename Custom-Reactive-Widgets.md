@@ -4,7 +4,7 @@ In the next section we are going to build a Reactive Widget called *Counter*.
 
 ![Counter Custom Reactive Widget](https://github.com/joanpablo/reactive_forms/blob/master/docs/assets/counter.gif)
 
-OK, first lets see in how many subcomponents is compused our **Counter** widget. We can identify three widgets:
+OK, first lets see in how many subcomponents is composed our **Counter** widget. We can identify three widgets:
 - Decrement Button
 - Text Display
 - Increment Button

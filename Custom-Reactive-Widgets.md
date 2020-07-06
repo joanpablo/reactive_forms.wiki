@@ -107,7 +107,7 @@ Now we have a Widget that display a *value* and that notify through callbaks the
 
 
 
-Now lets consume again this widget but this time lets create a **FormGroup** and lets use a **ReactiveForm** and for that we are going to modify our **HomeScreen** widget previosly seen.
+Now lets consume again this widget but this time lets create a **FormGroup** and use a **ReactiveForm**. We are going to modify our **HomeScreen** widget previosly seen.
 
 ```dart
 class HomeScreen extends StatefulWidget {

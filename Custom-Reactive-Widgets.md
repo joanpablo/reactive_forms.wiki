@@ -58,7 +58,7 @@ class HomeScreen extends StatelessWidget {
 }
 ```
 
-So far we have created a widget that can display a value but can't increment or decrement this value. Because the widget is **Stateless** and doesn't save any *value* it will notify the desire of the user to increment or decrement that value. Somebody else will change the value and rebuild the Counter with the new *value*. If it's sounds complex but you will see it's a very easy pattern:
+So far we have created a widget that can display a value but can't increment or decrement this value. Because the widget is **Stateless** and doesn't save any *value* it will notify the desire of the user to increment or decrement that value. Somebody else will change the value and rebuild the Counter with the new *value*. If it's sounds complex, trust me you will see it's a very easy pattern:
 
 Lets add two callbacks functions to our *Counter* so it can notify to outside world when the user clicks buttons:
 

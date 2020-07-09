@@ -110,6 +110,20 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+
+/// just a simple array to simulate a database of emails in a server
+const inUseEmails = ['johndoe@email.com', 'john@email.com'];
+
+/// Async validator example that simulates a request to a server
+/// and validates if the email of the user is unique.
+Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
+  final error = {'unique': true};
+
+  return Future.delayed(
+    Duration(seconds: 5), // a delay to simulate a time consuming operation
+    () => inUseEmails.contains(control.value) ? error : null,
+  );
+}
 ```
 
 Quite simple isn't it? We have just add a **ReactiveTextField** binded to the *email* **FormControl** and a [RaisedButton](https://api.flutter.dev/flutter/material/RaisedButton-class.html) that get enabled/disabled depending if the **FormGroup** is **VALID** or not. We have wrap the RaisedButton in a **ReactiveFormConsumer** to listen when the **status** of the **FormGroup** changes and rebuild the button to reflect that status.

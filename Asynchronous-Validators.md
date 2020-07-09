@@ -182,11 +182,11 @@ class _HomePageState extends State<HomePage> {
                 formControlName: 'email',
                 decoration: InputDecoration(
                   labelText: 'Email',
-                  suffixIcon: ReactiveStatusListenableBuilder(
+                  suffixIcon: ReactiveStatusListenableBuilder( // listen status changes of email field
                     formControlName: 'email',
                     builder: (context, control, child) {
                       return control.pending
-                          ? CircularProgressIndicator()
+                          ? CircularProgressIndicator() // pregress indicator if pending status
                           : Container(width: 0);
                     },
                   ),

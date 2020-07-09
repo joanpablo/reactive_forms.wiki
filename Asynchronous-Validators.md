@@ -23,9 +23,7 @@ final form = FormGroup({
       Validators.required, // traditional required and email validators
       Validators.email,
     ],
-    asyncValidators: [
-      _uniqueEmail // custom asynchronous validator :)
-    ],
+    asyncValidators: [_uniqueEmail], // custom asynchronous validator :)
   ),
 });
 ```
@@ -113,3 +111,5 @@ class _HomePageState extends State<HomePage> {
   }
 }
 ```
+
+Quite simple isn't it? We have just add a **ReactiveTextField** binded to the *email* **FormControl** and a [RaisedButton](https://api.flutter.dev/flutter/material/RaisedButton-class.html) that get enabled/disabled depending if the **FormGroup** is **VALID** or not. We have wrap the RaisedButton in a **ReactiveFormConsumer** to listen when the **status** of the **FormGroup** changes and rebuild the button to reflect that status.

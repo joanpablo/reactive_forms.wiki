@@ -136,7 +136,7 @@ Ok we have implemented the *async validation* but it would be nice if we can sho
 
 Let's show a simple [CircularProgressIndicator](https://api.flutter.dev/flutter/material/CircularProgressIndicator-class.html) inside the **text field** while the async validator is running. We will show the *progress indicator* only when the *email* **FormControl** change its **status** to **PENDING** because the asyn validation is running.
 
-### How I can be notified when the *email* **status** change to **PENDING**?
+### How can I be notified that the *email* field **status** changed to **PENDING**?
 
 With **ReactiveStatusListenableBuilder** widget :grin:
 

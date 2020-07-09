@@ -173,6 +173,9 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text('Async validators example'),
+      ),
       body: Center(
         child: ReactiveForm(
           formGroup: this.form,

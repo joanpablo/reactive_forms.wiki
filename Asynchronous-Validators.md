@@ -51,6 +51,9 @@ The previous implementation was a simple function that receives the **AbstractCo
 Ok now let put some context and let's see how we can build a UI for this example:
 
 ```dart
+import 'package:flutter/material.dart';
+import 'package:reactive_forms/reactive_forms.dart';
+
 class HomePage extends StatefulWidget {
   @override
   _HomePageState createState() => _HomePageState();
@@ -126,3 +129,15 @@ Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
 ```
 
 Quite simple isn't it? We have just add a **ReactiveTextField** binded to the *email* **FormControl** and a [RaisedButton](https://api.flutter.dev/flutter/material/RaisedButton-class.html) that get enabled/disabled depending if the **FormGroup** is **VALID** or not. We have wrap the RaisedButton in a **ReactiveFormConsumer** to listen when the **status** of the **FormGroup** changes and rebuild the button to reflect that status.
+
+### Feedback to user of Async operation.
+
+Ok we have implemented the *async validation* but it would be nice if we can show some feedback to the user that something is happening in background. 
+
+Let's show a simple [CircularProgressIndicator](https://api.flutter.dev/flutter/material/CircularProgressIndicator-class.html) inside the **text field** while the async validator is running. We will show the *progress indicator* only when the *email* **FormControl** change its **status** to **PENDING** because the asyn validation is running.
+
+How I can be notified when the *email* **status** change to **PENDING**?
+With **ReactiveStatusListenableBuilder** widget :grin:
+
+
+

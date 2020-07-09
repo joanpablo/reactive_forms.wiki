@@ -186,7 +186,7 @@ class _HomePageState extends State<HomePage> {
                     formControlName: 'email',
                     builder: (context, control, child) {
                       return control.pending
-                          ? CircularProgressIndicator() // pregress indicator if pending status
+                          ? CircularProgressIndicator() // progress indicator if status is 'pending'
                           : Container(width: 0);
                     },
                   ),
@@ -228,3 +228,7 @@ Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
   );
 }
 ```
+
+And that's all!!!
+
+Even though you don't visually see a pretty UI (just because I haven't styled or implemented a visual theme, remember that the **Reactive Forms** widgets have all the customization capabilities that the native Flutter widgets has) you can't deny me that the code has been very clean, beautiful and easy to understand.

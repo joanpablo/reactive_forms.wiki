@@ -229,6 +229,6 @@ Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
 }
 ```
 
-And that's all!!!
+And that's it!!!!
 
 Even though you don't visually see a pretty UI (just because I haven't styled or implemented a visual theme, remember that the **Reactive Forms** widgets have all the customization capabilities that the native Flutter widgets has) you can't deny me that the code has been very clean, beautiful and easy to understand.

@@ -92,7 +92,7 @@ class _HomePageState extends State<HomePage> {
                   ValidationMessage.required: 'The email must not be empty',
                   ValidationMessage.email:
                       'The email value must be a valid email',
-                  'unique': 'This email is already in use',
+                  'unique': 'This email is already in use', // this is the validation message we will show to user when the email is already in use
                 },
               ),
               ReactiveFormConsumer(

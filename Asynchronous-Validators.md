@@ -57,8 +57,14 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  // We don't recommend the use of ReactiveForms in this way. 
+  // We highly recommend using the Provider plugin 
+  // or any other state management library.
+  //
+  // We have declared the FormGroup within a Stateful Widget only for
+  // demonstration purposes and to simplify the explanation in this documentation.
   final form = FormGroup({
-    'email': FormControl(
+    'email': FormControl<String>(
       validators: [
         Validators.required, // tradionals required and email validators
         Validators.email,

@@ -130,7 +130,7 @@ Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
 
 Quite simple isn't it? We have just add a **ReactiveTextField** binded to the *email* **FormControl** and a [RaisedButton](https://api.flutter.dev/flutter/material/RaisedButton-class.html) that get enabled/disabled depending if the **FormGroup** is **VALID** or not. We have wrap the RaisedButton in a **ReactiveFormConsumer** to listen when the **status** of the **FormGroup** changes and rebuild the button to reflect that status.
 
-### Feedback to user of Async operation.
+### Feedback to user of asynchronous operation.
 
 Ok we have implemented the *async validation* but it would be nice if we can show some feedback to the user that something is happening in background. 
 
@@ -140,5 +140,91 @@ Let's show a simple [CircularProgressIndicator](https://api.flutter.dev/flutter/
 
 With **ReactiveStatusListenableBuilder** widget :grin:
 
+**ReactiveStatusListenableBuilder** will listen to chages in the status of a **FormControl** and rebuild the context of child widget each time the status changes. Let's put a **ReactiveStatusListenableBuilder** as a suffix of the *text field* and render a [CircularProgressIndicator](https://api.flutter.dev/flutter/material/CircularProgressIndicator-class.html) is the *email* status is **PENDING**:
 
+```dart
+import 'package:flutter/material.dart';
+import 'package:reactive_forms/reactive_forms.dart';
 
+class HomePage extends StatefulWidget {
+  @override
+  _HomePageState createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  // We don't recommend the use of ReactiveForms in this way.
+  // We highly recommend using the Provider plugin
+  // or any other state management library.
+  //
+  // We have declared the FormGroup within a Stateful Widget only for
+  // demonstration purposes and to simplify the explanation in this documentation.
+  final form = FormGroup({
+    'email': FormControl<String>(
+      validators: [
+        Validators.required, // traditional required and email validators
+        Validators.email,
+      ],
+      asyncValidators: [
+        _uniqueEmail // custom asynchronous validator :)
+      ],
+    ),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: ReactiveForm(
+          formGroup: this.form,
+          child: Column(
+            children: <Widget>[
+              ReactiveTextField(
+                formControlName: 'email',
+                decoration: InputDecoration(
+                  labelText: 'Email',
+                  suffixIcon: ReactiveStatusListenableBuilder(
+                    formControlName: 'email',
+                    builder: (context, control, child) {
+                      return control.pending
+                          ? CircularProgressIndicator()
+                          : Container(width: 0);
+                    },
+                  ),
+                ),
+                validationMessages: {
+                  ValidationMessage.required: 'The email must not be empty',
+                  ValidationMessage.email:
+                      'The email value must be a valid email',
+                  'unique': 'This email is already in use',
+                },
+              ),
+              ReactiveFormConsumer(
+                builder: (context, form, child) {
+                  return RaisedButton(
+                    child: Text('Sign Up'),
+                    onPressed: form.valid ? () {} : null,
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// just a simple array to simulate a database of emails in a server
+const inUseEmails = ['johndoe@email.com', 'john@email.com'];
+
+/// Async validator example that simulates a request to a server
+/// and validates if the email of the user is unique.
+Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
+  final error = {'unique': true};
+
+  return Future.delayed(
+    Duration(seconds: 5), // a delay to simulate a time consuming operation
+    () => inUseEmails.contains(control.value) ? error : null,
+  );
+}
+```

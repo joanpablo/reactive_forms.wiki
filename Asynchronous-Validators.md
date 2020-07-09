@@ -167,6 +167,7 @@ class _HomePageState extends State<HomePage> {
       asyncValidators: [
         _uniqueEmail // custom asynchronous validator :)
       ],
+      touched: true, // not necessary, it's just to see error messages as soon as possible
     ),
   });
 

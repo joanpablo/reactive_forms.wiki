@@ -21,7 +21,7 @@ final form = FormGroup({
   'email': FormControl<String>(
     validators: [
       Validators.required, // traditional required and email validators
-        Validators.email,
+      Validators.email,
     ],
     asyncValidators: [
       _uniqueEmail // custom asynchronous validator :)

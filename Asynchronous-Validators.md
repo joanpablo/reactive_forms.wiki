@@ -12,4 +12,36 @@ After asynchronous validation begins, the form control enters a **pending** stat
 
 Code speaks more than a thousand words :) so let's see an example:
 
-Let's implement the previous mentioned example: the user is typing the email in a registration Form and you want to validate the email is unique in your System. We will use **ReactiveTextField** to introduce the email, and a Button that will 
+Let's implement the previous mentioned example: the user is typing the email in a registration Form and you want to validate the email is unique in your System. We will use **ReactiveTextField** to introduce the email, and a Button that will get enabled/disabled depending of the state of the **Form**.
+
+First let's declare our **form**:
+
+```dart
+final form = FormGroup({
+  'email': FormControl(
+    validators: [
+      Validators.required, // tradionals required and email validators
+      Validators.email,
+    ],
+    asyncValidators: [_uniqueEmail] // custom asynchronous validator :)
+  ),
+});
+```
+
+We have declared a simple **Form** with an email **field** that is *required* and must have a valid email value, and we have include a custom async validator that will validate if the email is unique. Let's see the implementation of our new async validator:
+
+```dart
+/// just a simple array to simulate a database of emails in a server
+const inUseEmails = ['johndoe@email.com', 'john@email.com'];
+
+/// Async validator example that simulates a request to a server
+/// and validates if the email of the user is unique.
+Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
+  final error = {'unique': true};
+
+  return Future.delayed(
+    Duration(seconds: 5), // a delay to simulate a time consuming operation
+    () => inUseEmails.contains(control.value) ? error : null,
+  );
+}
+```

@@ -18,12 +18,14 @@ First let's declare our **form**:
 
 ```dart
 final form = FormGroup({
-  'email': FormControl(
+  'email': FormControl<String>(
     validators: [
-      Validators.required, // tradionals required and email validators
-      Validators.email,
+      Validators.required, // traditional required and email validators
+        Validators.email,
     ],
-    asyncValidators: [_uniqueEmail] // custom asynchronous validator :)
+    asyncValidators: [
+      _uniqueEmail // custom asynchronous validator :)
+    ],
   ),
 });
 ```

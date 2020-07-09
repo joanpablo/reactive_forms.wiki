@@ -45,3 +45,26 @@ Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
   );
 }
 ```
+
+The previous implementation was a simple function that receives the **AbstractControl** and returns a [Future](https://api.dart.dev/stable/dart-async/Future-class.html) that completes 5 seconds after its call and performs a simple check: if the *value* of the *control* is contained in the *server* array of emails.
+
+Ok now let put some context and let's see how we can build a UI for this example:
+
+```dart
+class HomePage extends StatefulWidget {
+  @override
+  _HomePageState createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final form = FormGroup({
+    'email': FormControl(
+      validators: [
+        Validators.required, // tradionals required and email validators
+        Validators.email,
+      ],
+      asyncValidators: [_uniqueEmail] // custom asynchronous validator :)
+    ),
+  });
+}
+```

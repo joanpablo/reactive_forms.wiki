@@ -57,8 +57,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  // We don't recommend the use of ReactiveForms in this way. 
-  // We highly recommend using the Provider plugin 
+  // We don't recommend the use of ReactiveForms in this way.
+  // We highly recommend using the Provider plugin
   // or any other state management library.
   //
   // We have declared the FormGroup within a Stateful Widget only for
@@ -66,11 +66,48 @@ class _HomePageState extends State<HomePage> {
   final form = FormGroup({
     'email': FormControl<String>(
       validators: [
-        Validators.required, // tradionals required and email validators
+        Validators.required, // traditional required and email validators
         Validators.email,
       ],
-      asyncValidators: [_uniqueEmail] // custom asynchronous validator :)
+      asyncValidators: [
+        _uniqueEmail // custom asynchronous validator :)
+      ],
     ),
   });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: ReactiveForm(
+          formGroup: this.form,
+          child: Column(
+            children: <Widget>[
+              ReactiveTextField(
+                formControlName: 'email',
+                decoration: InputDecoration(
+                  labelText: 'Email',
+                ),
+                validationMessages: {
+                  ValidationMessage.required: 'The email must not be empty',
+                  ValidationMessage.email:
+                      'The email value must be a valid email',
+                  'unique': 'This email is already in use',
+                },
+              ),
+              ReactiveFormConsumer(
+                builder: (context, form, child) {
+                  return RaisedButton(
+                    child: Text('Sign Up'),
+                    onPressed: form.valid ? () {} : null,
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 ```

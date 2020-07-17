@@ -37,12 +37,20 @@ const inUseEmails = ['johndoe@email.com', 'john@email.com'];
 /// Async validator example that simulates a request to a server
 /// and validates if the email of the user is unique.
 Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
-  final error = {'unique': true};
+  final error = {'unique': false};
 
-  return Future.delayed(
+  final emailAlreadyUsed = await Future.delayed(
     Duration(seconds: 5), // a delay to simulate a time consuming operation
-    () => inUseEmails.contains(control.value) ? error : null,
+    () => inUseEmails.contains(control.value),
   );
+
+  if (emailAlreadyUsed) {
+    // force validation message to show up as soon as possible
+    control.touch();
+    return error;
+  }
+
+  return null;
 }
 ```
 
@@ -119,12 +127,20 @@ const inUseEmails = ['johndoe@email.com', 'john@email.com'];
 /// Async validator example that simulates a request to a server
 /// and validates if the email of the user is unique.
 Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
-  final error = {'unique': true};
+  final error = {'unique': false};
 
-  return Future.delayed(
+  final emailAlreadyUsed = await Future.delayed(
     Duration(seconds: 5), // a delay to simulate a time consuming operation
-    () => inUseEmails.contains(control.value) ? error : null,
+    () => inUseEmails.contains(control.value),
   );
+
+  if (emailAlreadyUsed) {
+    // force validation message to show up as soon as possible
+    control.touch();
+    return error;
+  }
+
+  return null;
 }
 ```
 
@@ -224,12 +240,20 @@ const inUseEmails = ['johndoe@email.com', 'john@email.com'];
 /// Async validator example that simulates a request to a server
 /// and validates if the email of the user is unique.
 Future<Map<String, dynamic>> _uniqueEmail(AbstractControl control) async {
-  final error = {'unique': true};
+  final error = {'unique': false};
 
-  return Future.delayed(
+  final emailAlreadyUsed = await Future.delayed(
     Duration(seconds: 5), // a delay to simulate a time consuming operation
-    () => inUseEmails.contains(control.value) ? error : null,
+    () => inUseEmails.contains(control.value),
   );
+
+  if (emailAlreadyUsed) {
+    // force validation message to show up as soon as possible
+    control.touch();
+    return error;
+  }
+
+  return null;
 }
 ```
 

@@ -18,7 +18,9 @@ All events are now **Streams** so the following code:
 ```dart
 final control = FormControl<String>();
 
+// listen to control changes
 control.onValueChanged.addListener((){
+  // must access the control to get the value 
   print(control.value);
 });
 
@@ -30,7 +32,9 @@ converts to:
 ```dart
 final control = FormControl<String>();
 
+// listen to control changes
 control.valueChanges.listen((String value){
+  // the value arrives from the arguments :)
   print(value);
 });
 

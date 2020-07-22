@@ -13,7 +13,7 @@ Events renamed:
 - In **FormControl**
   - *onFocusChanged* to **focusChanges**  
 
-All events are now **Streams** so the following code:
+All events are now **Streams** so previous codes like the following one:
 
 ```dart
 final control = FormControl<String>();
@@ -27,7 +27,7 @@ control.onValueChanged.addListener((){
 control.value = 'Hello Reactive Forms!';
 ```
 
-converts to:
+converts now to:
 
 ```dart
 final control = FormControl<String>();

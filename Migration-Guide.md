@@ -16,7 +16,7 @@ Events renamed:
 All events are now **Streams** so the following code:
 
 ```dart
-final control = FormControl();
+final control = FormControl<String>();
 
 control.onValueChanged.addListener((){
   print(control.value);
@@ -26,9 +26,9 @@ control.onValueChanged.addListener((){
 converts to:
 
 ```dart
-final control = FormControl();
+final control = FormControl<String>();
 
-control.valueChanges.listen((newValue){
-  print(newValue);
+control.valueChanges.listen((String value){
+  print(value);
 });
 ```

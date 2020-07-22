@@ -21,6 +21,8 @@ final control = FormControl<String>();
 control.onValueChanged.addListener((){
   print(control.value);
 });
+
+control.value = 'Hello Reactive Forms!';
 ```
 
 converts to:
@@ -31,4 +33,6 @@ final control = FormControl<String>();
 control.valueChanges.listen((String value){
   print(value);
 });
+
+control.value = 'Hello Reactive Forms!';
 ```

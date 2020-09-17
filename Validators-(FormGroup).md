@@ -64,3 +64,45 @@ final form = FormGroup({
   Validators.mustMatch('password', 'passwordConfirmation'),
 ]);
 ```
+
+## Composing Validators
+
+To explain what Composing Validators is, let's see an example:
+
+We want to validate a text field of an authentication form. 
+In this text field the user can write an **email** or a **phone number** and we want to make sure that the information is correctly formatted. We must validate that input is a valid email or a valid phone number.
+
+```dart
+
+final phonePattern = '<some phone regex pattern>';
+
+final form = FormGroup({
+  'user': FormControl<String>(
+    validators: [
+      Validators.composeOR([
+        Validators.email,
+        Validators.pattern(phonePattern),
+      ])
+    ],
+  ),
+});
+```
+> Note that **Validators.composeOR** receives a collection of validators as argument and returns a validator.
+
+With **Validators.composeOR** we are saying to **FormControl** that **if at least one validator evaluate as VALID then the control is VALID** it's not necessary that both validators evaluate to valid.
+
+Another example could be to validate multiples Credit Card numbers. In that case you have several regular expression patterns for each type of credit card. So the user can introduce a card number and if the information match with at least one pattern then the information is considered as valid.
+
+```dart
+final form = FormGroup({
+  'cardNumber': FormControl<String>(
+    validators: [
+      Validators.composeOR([
+        Validators.pattern(americanExpressCardPattern),
+        Validators.pattern(masterCardPattern),
+        Validators.pattern(visaCardPattern),
+      ])
+    ],
+  ),
+});
+```

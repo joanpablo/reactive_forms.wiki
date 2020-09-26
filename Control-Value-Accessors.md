@@ -19,8 +19,8 @@ By default all reactive widgets use a *Control Value Accessor* to read and write
 When a control value accessor is not provided to a **ReactiveTextField** it selects the value accessor that best fits the *control* data type.
 
 **Reactive Forms** includes some default control value accessor implementations:
-* DefaultValueAccessor
-* DoubleValueAccessor
-* IntValueAccessor
-* DateTimeValueAccessor
-* TimeOfDayValueAccessor
+* DefaultValueAccessor *(doesn't convert data types at all)*
+* DoubleValueAccessor *(convert between **String** and **double**)*
+* IntValueAccessor *(convert between **String** and **double**)*
+* DateTimeValueAccessor *(convert between **String** and **double**)*
+* TimeOfDayValueAccessor *(convert between **String** and **double**)*

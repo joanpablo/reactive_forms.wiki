@@ -153,8 +153,9 @@ class SampleWidget extends StatelessWidget {
       builder: (context, form, child) {
         return ReactiveTextField(
           formControlName: 'birthday', // binds to control
+          // provides a value accessor with a custom format
           valueAccessor: DateTimeValueAccessor(
-            format: DateFormat.yMd(), // provides a value accessor with a custom format
+            format: DateFormat.yMd(),
           ),
         );
       },

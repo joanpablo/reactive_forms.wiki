@@ -100,3 +100,15 @@ class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
   //...
 }
 ``` 
+We have just add a constructor argument to provide a custom **DateFormat**. If argument is null then an instance of *DateFormat.yMMMd('en')* will be used as a default format.  
+
+Now lets implement the second and last method **viewToModelValue**:
+
+```
+@override
+DateTime viewToModelValue(String viewValue) {
+  return (viewValue == null || viewValue.isEmpty)
+      ? null
+      : this.format.parse(viewValue);
+}
+```

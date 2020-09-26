@@ -104,7 +104,7 @@ We have just add a constructor argument to provide a custom **DateFormat**. If a
 
 Now lets implement the second and last method **viewToModelValue**:
 
-```
+```dart
 @override
 DateTime viewToModelValue(String viewValue) {
   return (viewValue == null || viewValue.isEmpty)

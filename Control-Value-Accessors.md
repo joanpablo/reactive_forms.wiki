@@ -32,7 +32,8 @@ The best way to understand a concept is to write some code. So lets implement a 
 To implement a custom value accessor is as simple as create a class that extends **ControlValueAccessor**:
 
 ```dart
-/// Defines a custom value accessor that converts from String to DateTime and vice versa
+/// Defines a custom value accessor that converts 
+/// String to DateTime and vice versa.
 class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
   
 }

@@ -3,6 +3,6 @@ Reactive Forms introduces **ControlValueAccessor** as a mechanism to convert con
 For example supose you have the following definition:
 ```dart
 final form = fb.group({
-  'quantity': 0
+  'quantity': FormControl<int>(value: 0),
 });
 ```

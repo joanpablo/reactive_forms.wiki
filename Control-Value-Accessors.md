@@ -32,8 +32,6 @@ The best way to understand a concept is to write some code. So lets implement a 
 To implement a custom value accessor is as simple as create a class that inherited from **ControlValueAccessor** and define the data types of the control and the UI in the class definition:
 
 ```dart
-import 'package:reactive_forms/reactive_forms.dart';
-
 class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
   
 }

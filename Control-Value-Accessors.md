@@ -114,7 +114,7 @@ DateTime viewToModelValue(String viewValue) {
 ```
 > If value is **null** or **empty** string then returns **null**, otherwise convert from *String* to *DateTime*.
 
-The complete class code:
+The complete code of the class:
 
 ```dart
 /// Defines a custom value accessor that converts from String to DateTime

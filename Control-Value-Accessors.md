@@ -112,4 +112,4 @@ DateTime viewToModelValue(String viewValue) {
       : this.format.parse(viewValue);
 }
 ```
-> If value is **null** or **empty** string then returns **null**.
+> If value is **null** or **empty** string then returns **null**, otherwise convert from *String* to *DateTime*.

@@ -149,7 +149,7 @@ class SampleWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ReactiveFormBuilder(
-      form: () => fb.group({'birthday': DateTime.now()}), // defines a form with a DateTime control
+      form: () => fb.group({'birthday': DateTime.now()}), // defines a FormControl&lt;DateTime&gt;
       builder: (context, form, child) {
         return ReactiveTextField(
           formControlName: 'birthday', // binds to control

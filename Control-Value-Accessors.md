@@ -42,6 +42,8 @@ class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
 and the override just two simple methods **modelToViewValue** and **viewToModelValue**:
 
 ```dart
+/// Defines a custom value accessor that converts from String to DateTime
+/// and vice versa.
 class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
   @override
   String modelToViewValue(DateTime modelValue) {

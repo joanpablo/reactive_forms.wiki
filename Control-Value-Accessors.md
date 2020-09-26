@@ -16,7 +16,7 @@ How is possible that the text field shows the number and also let you write digi
 
 By default all reactive widgets use a *Control Value Accessor* to read and write values from the *control*.  
 
-When a control value accessor is not provided to a **ReactiveTextField** it determines the implementation that best fits the target *control* data type.
+When a control value accessor is not provided to a **ReactiveTextField** it selects the value accessor that best fits the target *control* data type.
 
 **Reactive Forms** includes some default control value accessor implementations:
 * DefaultValueAccessor

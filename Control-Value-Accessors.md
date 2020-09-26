@@ -80,3 +80,21 @@ String modelToViewValue(DateTime modelValue) {
   return modelValue == null ? '' : DateFormat.yMMMd('en').format(modelValue);
 }
 ```
+
+Now lets provide DateTime format as an argument in constructor class.
+
+```dart
+class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
+  final DateFormat format;
+
+  DateTimeValueAccessor({DateFormat format})
+      : this.format = (format ?? DateFormat.yMMMd('en'));
+
+  @override
+  String modelToViewValue(DateTime modelValue) {
+    return modelValue == null ? '' : DateFormat.yMMMd('en').format(modelValue);
+  }
+
+  //...
+}
+``` 

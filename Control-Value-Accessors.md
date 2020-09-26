@@ -82,7 +82,6 @@ String modelToViewValue(DateTime modelValue) {
 ```
 
 Now lets provide DateTime format as an argument in constructor class.
-
 ```dart
 class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
   final DateFormat format;

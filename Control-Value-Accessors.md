@@ -38,3 +38,17 @@ class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
   
 }
 ```
+
+and just override two methods **modelToViewValue** and **viewToModelValue**:
+
+class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
+  @override
+  String modelToViewValue(DateTime modelValue) {
+    // TODO: implement modelToViewValue
+  }
+
+  @override
+  DateTime viewToModelValue(String viewValue) {
+    // TODO: implement viewToModelValue
+  }
+}

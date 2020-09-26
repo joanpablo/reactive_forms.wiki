@@ -92,7 +92,7 @@ class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
 
   @override
   String modelToViewValue(DateTime modelValue) {
-    return modelValue == null ? '' : DateFormat.yMMMd('en').format(modelValue);
+    return modelValue == null ? '' : this.format.format(modelValue);
   }
 
   //...

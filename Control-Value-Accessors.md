@@ -86,9 +86,9 @@ Now lets provide DateTime format as an argument in constructor class.
 class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
   final DateFormat format;
 
-  /// Constructs an instance of the [DateTimeValueAccessor]
+  /// Constructs an instance of the [DateTimeValueAccessor].
   /// 
-  /// Can optionally provide [format] argument.
+  /// Can optionally provide the [format] argument.
   DateTimeValueAccessor({DateFormat format})
       : this.format = (format ?? DateFormat.yMMMd('en'));
 

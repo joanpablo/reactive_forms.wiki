@@ -12,7 +12,7 @@ ReactiveTextField(
   formControlName: 'quantity'
 ),
 ```
-How is possible that the text field show the number and also let you write any digits as simple text and it updates the *control* with the correct **int** number? The answer is the **ControlValueAccessor**.
+How is possible that the text field shows the number and also let you write digits as simple text and it updates the *control* with the correct **int** value? The answer is the **ControlValueAccessor**.
 
 By default all reactive widgets use a *Control Value Accessor* to read and write values from the *control*.  
 

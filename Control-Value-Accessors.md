@@ -102,7 +102,7 @@ class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
 ``` 
 We have just add a constructor argument to provide a custom **DateFormat**. If argument is null then an instance of *DateFormat.yMMMd('en')* will be used as a default format.  
 
-Now lets implement the second and last method **viewToModelValue**:
+Now lets implement the second and last method **viewToModelValue**. This method receives the value from the UI widget (for example from a ReactiveTextField) and then returns the value converted to the control data type.
 
 ```dart
 @override

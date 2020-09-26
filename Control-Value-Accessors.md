@@ -57,13 +57,13 @@ class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
 }
 ```
 
-First lets implement **modelToViewValue**. This method receives the value from the model as a **DateTime** and returns the **String** representation of the date. We will use [intl](https://pub.dev/packages/intl) package to format the DateTime.
+First lets implement **modelToViewValue**. This method receives the value from the model as a **DateTime** and returns the **String** representation of the date.
 
 ```dart
 @override
 String modelToViewValue(DateTime modelValue) {
-  return DateFormat.yMMMd('en').format(modelValue);
+  return DateFormat.yMMMd().format(modelValue);
 }
 ```
 
-Quiet simple. Isn't it?
+Quiet simple. Isn't it? We have just used [intl](https://pub.dev/packages/intl) package to format the DateTime to a String.

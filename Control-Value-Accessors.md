@@ -73,7 +73,7 @@ But even in this simple code we have to solve first some issues before release i
 * How can I provide the format of the String as an argument and not fixed format *DateFormat.yMMMd()* as in the above example?
 * What about the *locale* (en, es, fr) of the formated String?  
 
-Lets solve the first issue with a very simple condition: if the value is **null** returns an empty String:
+Lets solve the first issue with a very simple condition: if the value is **null** then return an **empty** String:
 ```dart
 @override
 String modelToViewValue(DateTime modelValue) {

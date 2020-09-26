@@ -24,3 +24,7 @@ When a control value accessor is not provided to a **ReactiveTextField** it sele
 * **IntValueAccessor** *(convert between **String** and **int**)*
 * **DateTimeValueAccessor** *(convert between **String** and **DateTime**)*
 * **TimeOfDayValueAccessor** *(convert between **String** and **TimeOfDay**)*
+
+## Custom Value Accessor
+
+The best way to understand a concept is to write some code. So lets implement a control value accessor that converts data from **String** to **DateTime**. We will also define the format of the date and time when visualizing the value.

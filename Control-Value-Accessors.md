@@ -41,6 +41,7 @@ class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
 
 and just override two methods **modelToViewValue** and **viewToModelValue**:
 
+```dart
 class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
   @override
   String modelToViewValue(DateTime modelValue) {
@@ -52,3 +53,4 @@ class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
     // TODO: implement viewToModelValue
   }
 }
+```

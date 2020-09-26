@@ -27,4 +27,4 @@ When a control value accessor is not provided to a **ReactiveTextField** it sele
 
 ## Custom Value Accessor
 
-The best way to understand a concept is to write some code. So lets implement a control value accessor that converts data from **String** to **DateTime**. We will also define the format of the date and time when visualizing the value.
+The best way to understand a concept is to write some code. So lets implement a control value accessor that converts data from **String** to **DateTime**. We will also be able to specify the format of the DateTime.

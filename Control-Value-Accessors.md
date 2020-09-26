@@ -70,5 +70,13 @@ Quiet simple. Isn't it? We have just used [intl](https://pub.dev/packages/intl) 
 
 But even in this simple code we have to solve first some issues before release it to production, for example:
 * What if the model value is **null**?
-* How can I provide the format of the String as an argument and not fixed as in the above example *DateFormat.yMMMd()*?
-* What about the *locale* (en, es, fr) of the formated String?
+* How can I provide the format of the String as an argument and not fixed format *DateFormat.yMMMd()* as in the above example?
+* What about the *locale* (en, es, fr) of the formated String?  
+
+Well lets solve the first issue with a very simple condition: if the value is **null** returns an empty String:
+```dart
+@override
+String modelToViewValue(DateTime modelValue) {
+  return modelValue == null ? '' : DateFormat.yMMMd('en').format(modelValue);
+}
+```

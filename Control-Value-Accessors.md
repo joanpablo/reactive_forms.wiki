@@ -29,9 +29,10 @@ When a control value accessor is not provided to a **ReactiveTextField** it sele
 
 The best way to understand a concept is to write some code. So lets implement a control value accessor that converts data from **String** to **DateTime**. We will also be able to customize the format of the DateTime when visualizing the value.  
 
-To implement a custom value accessor is as simple as create a class that inherited from **ControlValueAccessor** and define the data types of the control and the UI in the class definition:
+To implement a custom value accessor is as simple as create a class that extends **ControlValueAccessor**:
 
 ```dart
+/// Defines a custom value accessor that converts from String to DateTime and vice versa
 class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
   
 }

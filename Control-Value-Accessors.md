@@ -113,3 +113,31 @@ DateTime viewToModelValue(String viewValue) {
 }
 ```
 > If value is **null** or **empty** string then returns **null**, otherwise convert from *String* to *DateTime*.
+
+The complete class code:
+
+```dart
+/// Defines a custom value accessor that converts from String to DateTime
+/// and vice versa.
+class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
+  final DateFormat format;
+
+  /// Constructs an instance of the [DateTimeValueAccessor]
+  ///
+  /// Can optionally provide [format] argument.
+  DateTimeValueAccessor({DateFormat format})
+      : this.format = (format ?? DateFormat.yMMMd('en'));
+
+  @override
+  String modelToViewValue(DateTime modelValue) {
+    return modelValue == null ? '' : this.format.format(modelValue);
+  }
+
+  @override
+  DateTime viewToModelValue(String viewValue) {
+    return (viewValue == null || viewValue.isEmpty)
+        ? null
+        : this.format.parse(viewValue);
+  }
+}
+```

@@ -142,7 +142,7 @@ class DateTimeValueAccessor extends ControlValueAccessor<DateTime, String> {
 }
 ```
 
-So lets use this new control value accessor:
+So let's use this new control value accessor:
 
 ```dart
 class SampleWidget extends StatelessWidget {

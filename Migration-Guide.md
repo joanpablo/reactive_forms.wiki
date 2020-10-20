@@ -40,3 +40,16 @@ control.valueChanges.listen((String value){
 
 control.value = 'Hello Reactive Forms!';
 ```
+
+# Migrate From 2.x to 3.x
+
+Set a value directly to a **FormControl** from code do not marks the control as **touched**,
+you must explicitly call **FormControl.markAsTouched()** to show up validation messages in UI. Example:
+
+```dart
+set name(String newName) {
+  final formControl = this.form.control('name');
+  formControl.value = newName;
+  formControl.markAsTouched();// if newName is invalid then validation messages will show up in UI
+}
+```

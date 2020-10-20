@@ -54,7 +54,7 @@ set name(String newName) {
 }
 ```
 
-# Breaking changes in 7.0.0
+# Breaking changes in 7.x
 
 - Change **ReactiveFormField.validationMessages** from a **Map** to a **Function** that receives
 the instance of the control and returns the Map with the customized validation messages. 

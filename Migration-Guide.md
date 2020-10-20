@@ -1,4 +1,4 @@
-# Migrate from 1.x to 2.x
+# Breaking changes in 2.x
 
 Events renamed:
 
@@ -41,7 +41,7 @@ control.valueChanges.listen((String value){
 control.value = 'Hello Reactive Forms!';
 ```
 
-# Migrate From 2.x to 3.x
+# Breaking changes in 3.x
 
 Set a value directly to a **FormControl** from code do not marks the control as **touched**,
 you must explicitly call **FormControl.markAsTouched()** to show up validation messages in UI. Example:
@@ -52,4 +52,32 @@ set name(String newName) {
   formControl.value = newName;
   formControl.markAsTouched();// if newName is invalid then validation messages will show up in UI
 }
+```
+
+# Breaking changes in 7.0.0
+
+- Change **ReactiveFormField.validationMessages** from a **Map** to a **Function** that receives
+the instance of the control and returns the Map with the customized validation messages. 
+
+This upgrade now brings the possibility to dynamically change the validation messages based on the current error data.
+
+Example:
+
+Given the form group definition:
+
+```dart
+final form = fb.group({
+   'amount': [5.0, Validators.required, Validators.min(10)],
+});
+```
+
+```dart
+ReactiveTextField(
+   formControlName: 'amount',
+   validatationMessages: (control) => {
+      ValidationMessages.required: 'The amount is required',
+      if (control.hasError(ValidationMessages.min))
+         ValidationMessages.min: 'The amount must have a minimum value of ${control.getError(ValidationMessages.min)['min']}'
+   }
+),
 ```

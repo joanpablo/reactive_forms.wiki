@@ -79,9 +79,9 @@ class Counter extends StatelessWidget {
   /// The [value] of the counter is required and must not by null.
   const Counter({
       required this.value,
-      this.onIncrementPressed,
-      this.onDecrementPressed,
-    })  : assert(value != null);
+      required this.onIncrementPressed,
+      required this.onDecrementPressed,
+    });
 
   @override
   Widget build(BuildContext context) {
@@ -89,12 +89,12 @@ class Counter extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         IconButton(
-          icon: Icon(Icons.chevron_left),
-          onPressed: this.onDecrementPressed, // call on decrement callback
+          icon: const Icon(Icons.chevron_left),
+          onPressed: onDecrementPressed, // call on decrement callback
         ),
-        Text(this.value.toString()),
+        Text(value.toString()),
         IconButton(
-          icon: Icon(Icons.chevron_right),
+          icon: const Icon(Icons.chevron_right),
           onPressed: onIncrementPressed, // call on increment callback
         ),
       ],
@@ -103,7 +103,7 @@ class Counter extends StatelessWidget {
 }
 ```
 
-Now we have a Widget that display a *value* and that notify through callbaks the desire of the user to change that *value*.
+Now we have a Widget that displays a *value* and that notifies through callbacks the desire of the user to change that *value*.
 
 
 

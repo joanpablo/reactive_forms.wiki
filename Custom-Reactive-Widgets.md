@@ -157,32 +157,34 @@ class _HomeScreenState extends State<HomeScreen> {
 Now lets turn out our *Counter* widget into a **ReactiveCounter** widget. We will declare the class **ReactiveCounter** and *extends* from **ReactiveFormField** and then suply to the parent class the *formControlName* and a builder function:
 
 ```dart
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:reactive_forms/reactive_forms.dart';
-// this is the packages of the example where the Counter widget resides
-import 'package:reactive_forms_example/custom_reactive_widget/counter.dart';
 
-class ReactiveCounter extends ReactiveFormField<int> {
+class ReactiveCounter extends ReactiveFormField<int, int> {
   ReactiveCounter({
     required String formControlName,
   }) : super(
             formControlName: formControlName,
-            builder: (ReactiveFormFieldState<int> field) {
+            builder: (ReactiveFormFieldState<int, int> field) {
+              // make sure never to pass null value to the Counter widget
+              final fieldValue = field.value ?? 0;
+
               return Counter(
-                value: field.value,
-                onDecrementPressed: () => field.didChange(field.value - 1),
-                onIncrementPressed: () => field.didChange(field.value + 1),
+                value: fieldValue,
+                onDecrementPressed: () => field.didChange(fieldValue - 1),
+                onIncrementPressed: () => field.didChange(fieldValue + 1),
               );
             });
 
   @override
-  ReactiveFormFieldState<int> createState() => ReactiveFormFieldState<int>();
+  ReactiveFormFieldState<int, int> createState() =>
+      ReactiveFormFieldState<int, int>();
 }
 ```
 
-What happened? The steeps where the following:
-1. Extends from **ReactiveFormField**, this is a **Stateful** widget that mantains state and is binding with the **FormControl**.
-2. Supply a **builder** function in the parent constructor *super*. This function will return your *Stateless* widget, in this case the **Counter** widget. The **builder** function will be called every time the **FormControl** changes its *value*.
+What happened? The steeps were the following:
+1. Extends from **ReactiveFormField**, this is a **Stateful** widget that maintains state and is binding with the **FormControl**.
+2. Supply a **builder** function in the parent constructor *super*. This function will return your *Stateless* widget, in this case, the **Counter** widget. The **builder** function will be called every time the **FormControl** changes its *value*.
 3. Each time you want to update the value of the **FormControl** you call the function **didChange** of the **ReactiveFormField** passing the new value.
 
 So we are almost done, now lets consume our new **ReactiveCounter**, we will also add another widget that listen for changes in the **FormControl** just to visualize how it stay sincronized with our new **ReactiveCounter**:
@@ -238,6 +240,6 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 ```
 
-The final Result:
+The final result:
 
 ![Counter Final Result Custom Reactive Widget](https://github.com/joanpablo/reactive_forms/blob/master/wiki_assets/custom_reactive_widget/counter_final.gif)

@@ -231,9 +231,8 @@ class _HomeScreenState extends State<HomeScreen> {
               // mandatory, just for demonstration purposes.
               ReactiveValueListenableBuilder<int>(
                 formControlName: 'counter',
-                builder: (context, control, child) {
-                  return Text(control.isNotNull ? control.value.toString() : '0');
-                },
+                builder: (context, control, child) =>
+                    Text(control.isNotNull ? control.value.toString() : '0'),
               ),
               // this is our new reactive widget ;)
               ReactiveCounter(

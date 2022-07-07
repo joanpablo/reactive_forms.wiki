@@ -123,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
   // We have declared the FormGroup within a Stateful Widget only for
   // demonstration purposes and to simplify the explanation in this documentation.
   final form = FormGroup({
-    'counter': FormControl<int>(defaultValue: 0),
+    'counter': FormControl<int>(value: 0),
   });
 
   @override
@@ -194,7 +194,7 @@ class _HomeScreenState extends State<HomeScreen> {
   // We have declared the FormGroup within a Stateful Widget only for
   // demonstration purposes and to simplify the explanation in this documentation.
   final form = FormGroup({
-    'counter': FormControl<int>(defaultValue: 0),
+    'counter': FormControl<int>(value: 0),
   });
 
   @override

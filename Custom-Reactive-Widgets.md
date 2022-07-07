@@ -66,29 +66,29 @@ Let's add two callbacks functions to our *Counter* so it can notify the outside 
 import 'package:flutter/material.dart';
 
 class Counter extends StatelessWidget {
-  /// The value of the Counter
+  /// The value of the Counter.
   final int value;
 
-  /// The callback to notify that the user has pressed the decrement button
-  final VoidCallback onIncrementPressed;
-  
-  /// The callback to notify that the user has pressed the increment button
+  /// The callback to notify that the user has pressed the increment button.
   final VoidCallback onDecrementPressed;
 
+  /// The callback to notify that the user has pressed the decrement button.
+  final VoidCallback onIncrementPressed;
+
   /// Creates a [Counter] instance.
-  /// 
+  ///
   /// The [value] of the counter is required and must not be null.
-  /// 
-  /// The [onIncrementPressed] callback notifies the intention of the 
-  /// user to increment the value of the counter.
-  /// 
-  /// The [onDecrementPressed] callback notifies the intention of the 
+  ///
+  /// The [onDecrementPressed] callback notifies the intention of the
   /// user to decrement the value of the counter.
+  /// 
+  /// The [onIncrementPressed] callback notifies the intention of the
+  /// user to increment the value of the counter.
   const Counter({
-      required this.value,
-      required this.onIncrementPressed,
-      required this.onDecrementPressed,
-    });
+    required this.value,
+    required this.onDecrementPressed,
+    required this.onIncrementPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +139,12 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Center(
         child: ReactiveForm( // a reactive form binded to form
           formGroup: this.form,
-          child: Counter(value: 10), // not yet binded to FormControl
+          // Counter widget not yet bound to FormControl `counter`
+          child: Counter(
+            value: 10,
+            onDecrementPressed: () {},
+            onIncrementPressed: () {},
+          ),
         ),
       ),
     );

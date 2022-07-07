@@ -234,7 +234,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 builder: (context, control, child) =>
                     Text(control.isNotNull ? control.value.toString() : '0'),
               ),
-              // this is our new reactive widget ;)
+              // this is our new Reactive Widget ;)
               ReactiveCounter(
                 formControlName: 'counter',
               ),

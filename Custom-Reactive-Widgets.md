@@ -222,7 +222,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       body: Center(
         child: ReactiveForm(
-          formGroup: this.form,
+          formGroup: form,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[

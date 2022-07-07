@@ -76,7 +76,14 @@ class Counter extends StatelessWidget {
   final VoidCallback onDecrementPressed;
 
   /// Creates a [Counter] instance.
-  /// The [value] of the counter is required and must not by null.
+  /// 
+  /// The [value] of the counter is required and must not be null.
+  /// 
+  /// The [onIncrementPressed] callback notifies the intention of the 
+  /// user to increment the value of the counter.
+  /// 
+  /// The [onDecrementPressed] callback notifies the intention of the 
+  /// user to decrement the value of the counter.
   const Counter({
       required this.value,
       required this.onIncrementPressed,

@@ -9,9 +9,11 @@ OK, first let's see how many subcomponents are composed of our **Counter** widge
 - Text Display
 - Increment Button
 
-So, lets code our *Counter*:
+So, let's code our *Counter*:
 
 ```dart
+import 'package:flutter/material.dart';
+
 class Counter extends StatelessWidget {
   /// The value of the Counter
   final int value;
@@ -46,6 +48,8 @@ We have created a very simple **Stateless** widget composed of two [IconButton](
 Let's see how we can consume this widget:
 
 ```dart
+import 'package:flutter/material.dart';
+
 class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -114,9 +118,12 @@ Now we have a Widget that displays a *value* and that notifies through callbacks
 
 
 
-Now lets consume again this widget but this time lets create a **FormGroup** and use a **ReactiveForm**. We are going to modify our **HomeScreen** widget previosly seen:
+Now let's consume again this widget but this time let's create a **FormGroup** and use a **ReactiveForm**. We are going to modify our **HomeScreen** widget previously seen:
 
 ```dart
+import 'package:flutter/material.dart';
+import 'package:reactive_forms/reactive_forms.dart';
+
 class HomeScreen extends StatefulWidget {
   @override
   _HomeScreenState createState() => _HomeScreenState();
@@ -166,7 +173,8 @@ class ReactiveCounter extends ReactiveFormField<int, int> {
   }) : super(
             formControlName: formControlName,
             builder: (ReactiveFormFieldState<int, int> field) {
-              // make sure never to pass null value to the Counter widget
+
+              // make sure never to pass null value to the Counter widget.
               final fieldValue = field.value ?? 0;
 
               return Counter(
@@ -192,8 +200,6 @@ So we are almost done, now lets consume our new **ReactiveCounter**, we will als
 ```dart
 import 'package:flutter/material.dart';
 import 'package:reactive_forms/reactive_forms.dart';
-// this is the packages of the example where the ReactiveCounter widget resides
-import 'package:reactive_forms_example/custom_reactive_widget/reactive_counter.dart';
 
 class HomeScreen extends StatefulWidget {
   @override

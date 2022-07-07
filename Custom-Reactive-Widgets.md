@@ -19,7 +19,7 @@ class Counter extends StatelessWidget {
   /// Creates a [Counter] instance.
   /// The [value] of the counter is required and must not by null.
   const Counter({
-      @required this.value,
+      required this.value,
     })  : assert(value != null);
 
   @override
@@ -69,16 +69,16 @@ class Counter extends StatelessWidget {
   /// The value of the Counter
   final int value;
 
-  /// The callback to notify that the user has pressed decrement button
+  /// The callback to notify that the user has pressed the decrement button
   final VoidCallback onIncrementPressed;
   
-  /// The callback to notify that the user has pressed increment button
+  /// The callback to notify that the user has pressed the increment button
   final VoidCallback onDecrementPressed;
 
   /// Creates a [Counter] instance.
   /// The [value] of the counter is required and must not by null.
   const Counter({
-      @required this.value,
+      required this.value,
       this.onIncrementPressed,
       this.onDecrementPressed,
     })  : assert(value != null);
@@ -152,7 +152,7 @@ import 'package:reactive_forms_example/custom_reactive_widget/counter.dart';
 
 class ReactiveCounter extends ReactiveFormField<int> {
   ReactiveCounter({
-    @required String formControlName,
+    required String formControlName,
   }) : super(
             formControlName: formControlName,
             builder: (ReactiveFormFieldState<int> field) {

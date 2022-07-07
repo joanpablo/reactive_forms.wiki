@@ -27,12 +27,12 @@ class Counter extends StatelessWidget {
     return Row(
       children: <Widget>[
         IconButton(
-          icon: Icon(Icons.chevron_left),
+          icon: const Icon(Icons.chevron_left),
           onPressed: () {}, // on pressed decrement value
         ),
-        Text(this.value.toString()), // here we will show the value
+        Text(value.toString()), // here we will show the value
         IconButton(
-          icon: Icon(Icons.chevron_right),
+          icon: const Icon(Icons.chevron_right),
           onPressed: () {}, // on pressed increment value
         ),
       ],
@@ -168,7 +168,7 @@ class ReactiveCounter extends ReactiveFormField<int> {
 }
 ```
 
-What happend? The steeps where the following:
+What happened? The steeps where the following:
 1. Extends from **ReactiveFormField**, this is a **Stateful** widget that mantains state and is binding with the **FormControl**.
 2. Supply a **builder** function in the parent constructor *super*. This function will return your *Stateless* widget, in this case the **Counter** widget. The **builder** function will be called every time the **FormControl** changes its *value*.
 3. Each time you want to update the value of the **FormControl** you call the function **didChange** of the **ReactiveFormField** passing the new value.

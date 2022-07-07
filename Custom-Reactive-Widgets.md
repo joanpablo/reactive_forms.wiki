@@ -1,10 +1,10 @@
-**Reactive Forms** is not limited just to common widgets in *Forms* like text, dropdowns, sliders switch fields and etc, you can easily create **custom widgets** that **two-way** binds to **FormControls** and create your own set of *Reactive Widgets*.
+**Reactive Forms** is not limited just too common widgets in *Forms* like text, dropdowns, sliders switch fields and etc, you can easily create **custom widgets** that **two-way** binds to **FormControls** and create your own set of *Reactive Widgets*.
 
-In the next section we are going to build a Reactive Widget called *Counter*.
+In the next section, we are going to build a Reactive Widget called *Counter*.
 
 ![Counter Custom Reactive Widget](https://github.com/joanpablo/reactive_forms/blob/master/wiki_assets/custom_reactive_widget/counter.gif)
 
-OK, first lets see in how many subcomponents is composed our **Counter** widget. We can identify three widgets:
+OK, first let's see how many subcomponents are composed of our **Counter** widget. We can identify three widgets:
 - Decrement Button
 - Text Display
 - Increment Button
@@ -20,7 +20,7 @@ class Counter extends StatelessWidget {
   /// The [value] of the counter is required and must not by null.
   const Counter({
       required this.value,
-    })  : assert(value != null);
+    });
 
   @override
   Widget build(BuildContext context) {
@@ -41,9 +41,9 @@ class Counter extends StatelessWidget {
 }
 ```
 
-We have created a very simple **Stateless** widget composed by two [IconButton](https://api.flutter.dev/flutter/material/IconButton-class.html) one for increment and another for decrement the value and a [Text](https://api.flutter.dev/flutter/widgets/Text-class.html) to display the current value of the *Counter*.
+We have created a very simple **Stateless** widget composed of two [IconButton](https://api.flutter.dev/flutter/material/IconButton-class.html) one for increment and another for decrement of the value and a [Text](https://api.flutter.dev/flutter/widgets/Text-class.html) to display the current value of the *Counter*.
 
-Lets see how we can consume this widget:
+Let's see how we can consume this widget:
 
 ```dart
 class HomeScreen extends StatelessWidget {
@@ -58,9 +58,9 @@ class HomeScreen extends StatelessWidget {
 }
 ```
 
-So far we have created a widget that can display a value but can't increment or decrement this value. Because the widget is **Stateless** and doesn't save any *value* it will notify the desire of the user to increment or decrement that value. Somebody else will change the value and rebuild the Counter with the new *value*. If it's sounds complex, trust me you will see it's a very easy pattern:
+So far we have created a widget that can display a value but can't increment or decrement this value. Because the widget is **Stateless** and doesn't save any *value* it will notify the desire of the user to increment or decrement that value. Somebody else will change the value and rebuild the Counter with the new *value*. If it sounds complex, trust me you will see it's a very easy pattern:
 
-Lets add two callbacks functions to our *Counter* so it can notify to outside world when the user clicks buttons:
+Let's add two callbacks functions to our *Counter* so it can notify the outside world when the user clicks buttons:
 
 ```dart
 import 'package:flutter/material.dart';

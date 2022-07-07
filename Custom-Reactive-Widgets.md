@@ -226,7 +226,9 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              // this is another widget that visualizes the value of the `counter` control.
+              // this is another widget that visualizes the 
+              // value of the `counter` control, it is not 
+              // mandatory, just for demonstration purposes.
               ReactiveValueListenableBuilder<int>(
                 formControlName: 'counter',
                 builder: (context, control, child) {

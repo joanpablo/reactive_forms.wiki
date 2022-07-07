@@ -226,11 +226,11 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              // this is another widget that visualize the value of counter 
-              ReactiveValueListenableBuilder(
+              // this is another widget that visualizes the value of the `counter` control.
+              ReactiveValueListenableBuilder<int>(
                 formControlName: 'counter',
-                builder: (context, counterValue, child) {
-                  return Text(counterValue.toString());
+                builder: (context, control, child) {
+                  return Text(control.isNotNull ? control.value.toString() : '0');
                 },
               ),
               // this is our new reactive widget ;)

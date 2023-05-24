@@ -44,29 +44,77 @@ There are common predefined validators, but you can implement custom validators 
 - Validators.any
 
 ### Custom Validators
-A custom **FormControl** validator is a function that receives the *control* to validate and returns a **Map**. If the the value of the *control* is valid the function must returns **null** otherwise returns a **Map** with a key and custom information, in the previous example we just set **true** as custom information.
 
-Lets implement a custom validator that validates a control's value must be *true*:
+All validators are instances of classes that inherit from the `Validator` abstract class.
+In order to implement a custom validator you can follow two different approaches:
+
+1- Extend from `Validator` class and override the `validate` method.  
+2- Or implement a custom validator function|method, and use it with the `Validators.delegate(...)` validator.
+
+Let's implement a custom validator that validates a control's value must be `true`:
+
+### Inherit from `Validator` class:
+
+Let's create a class that extends from `Validator` and overrides the `validate` method:
+
+```dart
+/// Validator that validates the control's value must be `true`.
+class RequiredTrueValidator extends Validator<dynamic> {
+  const RequiredTrueValidator() : super();
+
+  @override
+  Map<String, dynamic>? validate(AbstractControl<dynamic> control) {
+    return control.isNotNull &&
+           control.value is bool &&
+           control.value == true
+    ? null
+    : {'requiredTrue': true};
+  }
+}
+```
+
+The `validator` method is a function that receives the _control_ to validate and returns a `Map`. If the value of the _control_ is valid the function returns `null`, otherwise returns a `Map` with the error key and a custom information. In the previous example we have defined `requiredTrue` as the error key and `true` as the custom information.
+
+In order to use the new validator class we provide an instance of it in the FormControl definition.
 
 ```dart
 final form = FormGroup({
   'acceptLicense': FormControl<bool>(
-    value: false, 
-    validators: [_requiredTrue], // custom validator
+    value: false,
+    validators: [
+      RequiredTrueValidator(), // providing the new custom validator
+    ],
+  ),
+});
+```
+
+### Using the `Validators.delegate()` validator:
+
+Sometimes it's more convenient to implement a custom validator in a separate method|function than in a different new class. In that case, it is necessary to use the `Validators.delegate()` validator. It creates a validator that delegates the validation to an external function|method.
+
+```dart
+final form = FormGroup({
+  'acceptLicense': FormControl<bool>(
+    value: false,
+    validators: [
+      Validators.delegate(_requiredTrue) // delegates validation to a custom function
+    ],
   ),
 });
 ```
 
 ```dart
-/// Validates that control's value must be `true`
-Map<String, dynamic> _requiredTrue(AbstractControl control) {
-  return control.value is bool && control.value == true 
-  ? null 
-  : {'required': true};
+/// Custom function that validates that control's value must be `true`.
+Map<String, dynamic>? _requiredTrue(AbstractControl<dynamic> control) {
+  return control.isNotNull &&
+         control.value is bool &&
+         control.value == true
+  ? null
+  : {'requiredTrue': true};
 }
-``` 
+```
 
-> You can see the current implementation of predefined validators in the source code to see more examples.
+> Check the [Migration Guide](https://github.com/joanpablo/reactive_forms/wiki/Migration-Guide/_edit#breaking-changes-in-15x) documentation to know more about custom validators after version 15.0.0 of the package.
 
 ### Pattern Validator
 

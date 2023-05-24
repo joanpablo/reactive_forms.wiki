@@ -81,3 +81,11 @@ ReactiveTextField(
    }
 ),
 ```
+
+# Breaking changes in 15.x
+
+- All validators have been ported over to instances of classes.
+- A new validator `Validators.delegate()` has been introduced to bring the possibility of creating custom validators as separate functions or methods.
+
+In versions previous to 15.0.0 validators were functions, but after 15.0.0 all validators are classes that extend from the abstract `Validator` class.
+This allows for a more consistent manner of handling validators. Individual functions|methods can still be used to create custom validators but now they must be used with the `Validators.delegate()` in order to provide them to the FormControls, FormGroups, and FormArrays.

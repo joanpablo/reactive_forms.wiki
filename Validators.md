@@ -114,7 +114,7 @@ Map<String, dynamic>? _requiredTrue(AbstractControl<dynamic> control) {
 }
 ```
 
-> Check the [Migration Guide](https://github.com/joanpablo/reactive_forms/wiki/Migration-Guide/_edit#breaking-changes-in-15x) documentation to know more about custom validators after version 15.0.0 of the package.
+> Check the [Migration Guide](https://github.com/joanpablo/reactive_forms/wiki/Migration-Guide/_edit#breaking-changes-in-15x) to learn more about custom validators after version 15.0.0 of the package.
 
 ### Pattern Validator
 

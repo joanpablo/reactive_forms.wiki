@@ -53,7 +53,7 @@ In order to implement a custom validator you can follow two different approaches
 
 Let's implement a custom validator that validates a control's value must be `true`:
 
-### Inherit from `Validator` class:
+### Inheriting from `Validator` class:
 
 Let's create a class that extends from `Validator` and overrides the `validate` method:
 

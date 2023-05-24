@@ -119,3 +119,27 @@ final form = FormGroup({
   ),
 });
 ```
+
+Using `Validators.delegate()` with a custom function to implement a custom validator
+
+```dart
+final form = FormGroup({
+  'acceptLicense': FormControl<bool>(
+    value: false,
+    validators: [
+      Validators.delegate(_requiredTrue) // delegates validation to a custom function
+    ],
+  ),
+});
+```
+
+```dart
+/// Custom function that validates that control's value must be `true`.
+Map<String, dynamic>? _requiredTrue(AbstractControl<dynamic> control) {
+  return control.isNotNull &&
+         control.value is bool &&
+         control.value == true
+  ? null
+  : {'requiredTrue': true};
+}
+```

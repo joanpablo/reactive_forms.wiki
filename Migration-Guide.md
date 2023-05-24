@@ -89,3 +89,33 @@ ReactiveTextField(
 
 In versions previous to 15.0.0 validators were functions, but after 15.0.0 all validators are classes that extend from the abstract class `Validator`.
 This allows for a more consistent manner of handling validators throughout the project. Individual functions|methods can still be used to create custom validators but now they must be used with the `Validators.delegate()` in order to provide them to the FormControls, FormGroups, and FormArrays.
+
+Creating a class that extends from `Validator` and overrides the `validate` method:
+```dart
+/// Validator that validates the control's value must be `true`.
+class RequiredTrueValidator extends Validator<dynamic> {
+  const RequiredTrueValidator() : super();
+
+  @override
+  Map<String, dynamic>? validate(AbstractControl<dynamic> control) {
+    return control.isNotNull &&
+           control.value is bool &&
+           control.value == true
+    ? null
+    : {'requiredTrue': true};
+  }
+}
+```
+
+Using the new validator:
+
+```dart
+final form = FormGroup({
+  'acceptLicense': FormControl<bool>(
+    value: false,
+    validators: [
+      RequiredTrueValidator(), // providing the new custom validator
+    ],
+  ),
+});
+```

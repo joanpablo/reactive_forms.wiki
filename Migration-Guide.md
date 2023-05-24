@@ -3,8 +3,8 @@
 - All validators have been ported over to instances of classes.
 - A new validator `Validators.delegate()` has been introduced to bring the possibility of creating custom validators as separate functions or methods.
 
-In versions previous to 15.0.0 validators were functions, but after 15.0.0 all validators are classes that extend from the abstract class `Validator`.
-This allows for a more consistent manner of handling validators throughout the project. Individual functions|methods can still be used to create custom validators but now they must be used with the `Validators.delegate()` in order to provide them to the FormControls, FormGroups, and FormArrays.
+In versions previous to 15.0.0 validators were functions, but after 15.0.0 all validators (i.e. synchronous and asynchronous validators) have been ported over to classes that extend from the abstract class `Validator` and `AsyncValidator`.
+This allows for a more consistent way of handling validators throughout the project. Individual functions|methods can still be used to create custom validators but now they must be used with the `Validators.delegate()` or `Validators.delegateAsync()` in order to provide them to the FormControls, FormGroups, and FormArrays.
 
 Creating a class that extends from `Validator` and overrides the `validate` method:
 ```dart
